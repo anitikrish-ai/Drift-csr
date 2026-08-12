@@ -1,0 +1,183 @@
+/* ==========================================================================
+   DRIFTJS ROUTER — DESIGN TOKENS
+   Every color, type size and spacing value used anywhere in the site is
+   defined here. Swap a value in this file and it propagates everywhere —
+   this is the intended place for later brand/asset customization.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* ---- surface & ground -------------------------------------------- */
+  --bg: #05060b;
+  --bg-raise: #090b13;
+  --bg-hero: radial-gradient(120% 90% at 50% -10%, #12142a 0%, #05060b 55%);
+
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-hover: rgba(255, 255, 255, 0.055);
+  --surface-strong: rgba(255, 255, 255, 0.07);
+  --surface-glass: rgba(14, 16, 28, 0.55);
+
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --border-accent: rgba(122, 108, 255, 0.45);
+
+  /* ---- text ----------------------------------------------------------- */
+  --text: #eef0f7;
+  --text-dim: #9aa1ba;
+  --text-faint: #5b6180;
+  --text-on-accent: #05060b;
+
+  /* ---- accent families ------------------------------------------------- */
+  /* primary: the "signal" moving through the pipeline */
+  --accent: #7c6cff;
+  --accent-soft: rgba(124, 108, 255, 0.16);
+  --accent-strong: #9b8cff;
+  --accent-line: rgba(124, 108, 255, 0.55);
+
+  /* secondary: resolved / mounted / DOM-committed state */
+  --accent-2: #35d6b8;
+  --accent-2-soft: rgba(53, 214, 184, 0.14);
+
+  /* status vocabulary — used only for state, never decoration */
+  --state-success: #35d488;
+  --state-warning: #ffb545;
+  --state-error: #ff5f7e;
+  --state-redirect: #c19bff;
+  --state-idle: #4a5170;
+
+  /* ---- type ------------------------------------------------------------- */
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, monospace;
+
+  /* ---- spacing scale (rem-based, scales with user text size) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+
+  /* ---- shape / depth ---------------------------------------------------- */
+  --radius-s: 8px;
+  --radius-m: 14px;
+  --radius-l: 22px;
+  --shadow-elevated: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 0 0 1px var(--border-accent), 0 0 40px -8px rgba(124, 108, 255, 0.35);
+
+  /* ---- motion ------------------------------------------------------------ */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 0.8, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-instant: 100ms;
+  --dur-fast: 200ms;
+  --dur-base: 400ms;
+  --dur-slow: 700ms;
+
+  --header-h: 64px;
+  --content-w: 1180px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 1ms;
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-slow: 1ms;
+  }
+}
+
+/* ---- reset ------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: dark; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); font-weight: 600; color: var(--text); }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer; }
+input, textarea { font: inherit; color: inherit; background: none; border: none; }
+svg { display: block; }
+img { max-width: 100%; display: block; }
+
+code, .mono, kbd {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+::selection { background: var(--accent-soft); color: var(--text); }
+
+/* focus states — always visible, never suppressed */
+:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---- type scale --------------------------------------------------------- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.display-1 {
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.display-2 {
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+.heading-1 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.15; letter-spacing: -0.015em; }
+.heading-2 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; }
+.heading-3 { font-size: 1.02rem; line-height: 1.3; letter-spacing: -0.005em; }
+
+.body-lg { font-size: 1.1rem; line-height: 1.6; color: var(--text-dim); }
+.body { font-size: 0.98rem; line-height: 1.65; color: var(--text-dim); }
+.small { font-size: 0.85rem; color: var(--text-faint); }
+
+/* ---- scrollbars (webkit) ------------------------------------------------ */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-line); }
+
+/* ---- utility ------------------------------------------------------------ */
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0; padding: 0; margin: -1px;
+}
+.skip-link {
+  position: absolute; top: -60px; left: var(--space-4);
+  background: var(--accent); color: var(--text-on-accent);
+  padding: var(--space-2) var(--space-4); border-radius: var(--radius-s);
+  z-index: 999; transition: top var(--dur-fast) var(--ease-out);
+  font-weight: 600; font-size: 0.85rem;
+}
+.skip-link:focus { top: var(--space-4); }

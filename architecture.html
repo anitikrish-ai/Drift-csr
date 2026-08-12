@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the Router — DriftJS Router Architecture</title>
+<meta name="description" content="The real architecture of @driftjs/router: matcher, route resolution, guards, and how it hands off to the existing DriftJS runtime — no virtual DOM.">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/animations.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="site">
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a href="index.html" class="brand" aria-label="DriftJS Router home">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none">
+          <path d="M6 24L14 8l4 8 4-8 4 16" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="6" cy="24" r="2" fill="var(--accent-2)"/>
+          <circle cx="26" cy="24" r="2" fill="var(--accent-2)"/>
+        </svg>
+        <span class="brand-text"><b>DRIFTJS</b><span>Router</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="architecture.html">Architecture</a>
+        <a href="playground.html">Playground</a>
+      </nav>
+      <div class="header-side">
+        <span class="pkg-tag mono">@driftjs/router</span>
+        <span class="status-pill"><span class="status-dot"></span>ROUTER ACTIVE</span>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="site-main">
+
+    <section class="page-section flush-top tight">
+      <div class="container">
+        <div class="reveal reveal-1" style="max-width:700px;">
+          <p class="eyebrow">Architecture</p>
+          <h1 class="display-2" style="margin-top:10px;">Inside the Router</h1>
+          <p class="body-lg" style="margin-top:var(--space-4);">A thin orchestration layer: it matches a URL to a chain of route records, resolves each record's compiled module, and hands off to the runtime that already exists. Click a stage to inspect it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== ARCHITECTURE DIAGRAM ======================== -->
+    <section class="page-section" id="arch-diagram-section">
+      <div class="container">
+        <div class="panel" style="padding:var(--space-6) var(--space-5);">
+          <div class="arch-diagram" id="arch-diagram" role="list" aria-label="Router architecture stages"></div>
+        </div>
+
+        <div class="panel" style="margin-top:var(--space-5);">
+          <div class="panel-header"><span class="panel-title" id="arch-detail-title">Select a stage</span></div>
+          <div class="panel-body">
+            <div class="grid-2" style="align-items:start;">
+              <div>
+                <p class="body" id="arch-detail-desc">Click any node above — Matcher, Route, Router, or Runtime — to see what it owns, what data enters, and what leaves.</p>
+                <div class="kv-list" style="margin-top:var(--space-4);">
+                  <div class="kv-row"><span class="kv-key">file</span><span class="kv-val mono" id="arch-detail-file">—</span></div>
+                  <div class="kv-row"><span class="kv-key">input</span><span class="kv-val" id="arch-detail-input">—</span></div>
+                  <div class="kv-row"><span class="kv-key">output</span><span class="kv-val" id="arch-detail-output">—</span></div>
+                </div>
+              </div>
+              <div class="json-block" id="arch-detail-code" style="min-height:120px;">Select a stage to preview its output shape.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== SOURCE EXPLORER ======================== -->
+    <section class="page-section" id="source-explorer-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Source explorer</p>
+            <h2 class="heading-1" style="margin-top:8px;">The router package, file by file</h2>
+            <p class="body lede">Selecting a diagram stage above jumps here and highlights the relevant lines. These are trimmed excerpts of the actual uploaded implementation.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-body no-pad" id="source-explorer-mount"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== NESTED ROUTES / OUTLET / DIFF ======================== -->
+    <section class="page-section" id="outlet-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Nested routes &amp; route-chain diffing</p>
+            <h2 class="heading-1" style="margin-top:8px;">A layout doesn't remount when its child changes</h2>
+            <p class="body lede"><code>/dashboard</code> and <code>/dashboard/settings</code> share the <code>DashboardLayout</code> segment. <code>render()</code> walks both chains from the root and stops at the first record that differs — only the divergent tail unmounts and remounts.</p>
+          </div>
+        </div>
+
+        <div class="grid-2" style="align-items:start;">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Mounted tree</span>
+              <div class="segmented" id="outlet-switch">
+                <button data-target="overview" class="is-active">Overview</button>
+                <button data-target="settings">Settings</button>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="dom-tree" id="outlet-tree"></div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:var(--space-5);" id="outlet-badges"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header"><span class="panel-title">Chain diff</span></div>
+            <div class="panel-body" id="outlet-diff"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== NOT A VDOM ROUTER ======================== -->
+    <section class="page-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Core architectural decision</p>
+            <h2 class="heading-1" style="margin-top:8px;">DriftJS Router is not a virtual DOM router</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel" style="padding:var(--space-6) var(--space-5);">
+            <p class="small" style="text-transform:uppercase; letter-spacing:.06em; color:var(--state-error);">What it is not</p>
+            <div class="mono" style="margin-top:var(--space-4); line-height:2.3; color:var(--text-dim);">
+              Router<br>≠<br>Virtual DOM<br><span class="small">no fiber tree · no reconciler diffing components · no second render pass</span>
+            </div>
+          </div>
+          <div class="panel" style="padding:var(--space-6) var(--space-5);">
+            <p class="small" style="text-transform:uppercase; letter-spacing:.06em; color:var(--accent-2);">What it actually does</p>
+            <div class="mono" style="margin-top:var(--space-4); line-height:2.3; color:var(--text);">
+              Router<br><span style="color:var(--accent-strong)">↓</span> orchestration<br><span style="color:var(--accent-strong)">↓</span><br>existing runtime <span class="small">(@driftjs/runtime)</span><br><span style="color:var(--accent-strong)">↓</span><br>existing VM <span class="small">(DriftJSClientVM)</span><br><span style="color:var(--accent-strong)">↓</span><br>existing DOM
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:var(--space-5);">
+          <div class="callout">
+            <p class="body" style="color:var(--text);">Route matching produces a plain <code>RouteRecord[]</code> chain — not JSX, not a virtual tree.</p>
+          </div>
+          <div class="callout">
+            <p class="body" style="color:var(--text);">Components are compiled <code>.drift</code> modules; rendering is just calling the runtime's own <code>mount()</code> on a real <code>HTMLElement</code>.</p>
+          </div>
+          <div class="callout">
+            <p class="body" style="color:var(--text);">Nested layouts use a real DOM <code>[data-drift-outlet]</code> element, found via <code>querySelector</code> against output the VM already produced.</p>
+          </div>
+          <div class="callout">
+            <p class="body" style="color:var(--text);"><code>&lt;Link&gt;</code> is a plain <code>&lt;a data-drift-link&gt;</code> — one delegated click listener, the same pattern the VM's own <code>BIND_EVENT</code> uses.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="footer-brand">DriftJS Router <span>Native client-side routing</span></div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html">Overview</a>
+        <a href="playground.html">Playground</a>
+      </nav>
+    </div>
+  </footer>
+</div>
+
+<script src="js/utilities.js"></script>
+<script src="js/drift-sim.js"></script>
+<script src="js/drift-router-app.js"></script>
+<script src="js/source-data.js"></script>
+<script src="js/source-viewer.js"></script>
+<script src="js/app.js"></script>
+<script src="js/architecture.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+/* ==========================================================================
+   RESPONSIVE OVERRIDES
+   ========================================================================== */
+
+/* ---- pipeline goes compact on small screens ---------------------------- */
+@media (max-width: 900px) {
+  .pipeline { flex-wrap: nowrap; justify-content: flex-start; }
+  .pipeline-node { min-width: 92px; }
+  .pipeline-node-label { font-size: 0.65rem; }
+}
+
+/* ---- playground layout stacks -------------------------------------------- */
+@media (max-width: 1080px) {
+  .playground-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .playground-tree-col { order: 1; }
+  .playground-app-col { order: 2; }
+}
+
+@media (max-width: 760px) {
+  .display-1 { line-height: 1.02; }
+  .url-bar { padding-left: 14px; flex-wrap: nowrap; }
+  .url-bar input { font-size: 0.88rem; }
+  .header-row { gap: var(--space-3); }
+  .grid-auto { grid-template-columns: 1fr; }
+  .diff-row { flex-wrap: wrap; }
+  .diff-row .diff-name { width: auto; }
+  .footer-row { flex-direction: column; align-items: flex-start; }
+  .arch-diagram { flex-direction: column !important; }
+  .arch-diagram .arch-arrow { transform: rotate(90deg); }
+  .code-tabs { padding: 0 var(--space-2); }
+  .link-demo-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .link-demo-result { align-self: flex-start; }
+}
+
+@media (max-width: 520px) {
+  .section-head { flex-direction: column; align-items: flex-start; }
+  .stat-card .num { font-size: 1.3rem; }
+  .kv-row { flex-direction: column; gap: 2px; }
+  .kv-val { text-align: left; }
+}

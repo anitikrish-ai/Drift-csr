@@ -1,0 +1,100 @@
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(53, 212, 136, 0.18); }
+  50% { box-shadow: 0 0 0 6px rgba(53, 212, 136, 0.06); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.reveal {
+  opacity: 0;
+  animation: fade-up var(--dur-slow) var(--ease-spring) forwards;
+}
+.reveal-1 { animation-delay: 60ms; }
+.reveal-2 { animation-delay: 140ms; }
+.reveal-3 { animation-delay: 220ms; }
+.reveal-4 { animation-delay: 300ms; }
+
+/* page transition: content fades/rises in on load, and on nav we crossfade */
+.page-transition {
+  animation: fade-in var(--dur-base) var(--ease-out);
+}
+
+.page-leaving {
+  animation: fade-out-down var(--dur-fast) var(--ease-in-out) forwards;
+}
+@keyframes fade-out-down {
+  to { opacity: 0; transform: translateY(6px); }
+}
+
+/* signal travel dot used along pipeline connectors / diagram edges */
+.signal-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent-strong);
+  box-shadow: 0 0 12px 2px var(--accent-line);
+  position: absolute;
+  top: 50%; left: 0;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+.signal-dot.is-traveling {
+  animation: signal-travel var(--dur-slow) var(--ease-in-out) forwards;
+}
+@keyframes signal-travel {
+  0% { opacity: 0; left: 0%; }
+  8% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { opacity: 0; left: 100%; }
+}
+
+/* spinner for lazy-loading states */
+.spinner {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--accent-strong);
+  animation: spin 0.7s linear infinite;
+  flex: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* number ticker */
+.tick { transition: opacity var(--dur-fast) var(--ease-out); }
+
+/* shake for cancelled / blocked navigation */
+@keyframes shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+.shake { animation: shake var(--dur-base) var(--ease-in-out); }
+
+/* glow ring used on freshly-mounted DOM nodes */
+@keyframes ring-flash {
+  0% { box-shadow: 0 0 0 0 var(--accent-line); }
+  100% { box-shadow: 0 0 0 10px rgba(124, 108, 255, 0); }
+}
+.ring-flash { animation: ring-flash var(--dur-slow) var(--ease-out); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .page-transition, .page-leaving, .signal-dot.is-traveling,
+  .spinner, .shake, .ring-flash, .status-dot { animation: none !important; }
+  * { scroll-behavior: auto !important; }
+}
